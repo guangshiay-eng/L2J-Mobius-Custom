@@ -134,7 +134,9 @@ try {
 }
 catch {
     # Roll back any partially applied files if a copy or manifest write fails.
-    foreach ($item in @($AppliedChanges) | Select-Object -Reverse) {
+    $rollbackItems = @($AppliedChanges)
+    for ($i = $rollbackItems.Count - 1; $i -ge 0; $i--) {
+        $item = $rollbackItems[$i]
         try {
             if ($item.ExistedBefore -and $item.Backup -and (Test-Path -LiteralPath $item.Backup -PathType Leaf)) {
                 Copy-Item -LiteralPath $item.Backup -Destination $item.Target -Force
