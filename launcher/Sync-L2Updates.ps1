@@ -7,6 +7,7 @@ $Branch = 'main'
 $ServerRoot = 'D:\TT2AYWScjg'
 $CacheRoot = Join-Path $env:LOCALAPPDATA 'L2J-Launcher\repository'
 $BackupRoot = Join-Path $ServerRoot ('backup\github-sync\' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$AppliedChanges = New-Object System.Collections.Generic.List[object]
 $AllowedRoots = @(
     'game\data\html',
     'game\data\spawns',
@@ -104,6 +105,12 @@ try {
 
     Write-Step '備份完成，開始同步核准的遊戲資料...'
     foreach ($change in $changes) {
+        $existedBefore = Test-Path -LiteralPath $change.Target -PathType Leaf
+        $AppliedChanges.Add([pscustomobject]@{
+            Target = $change.Target
+            ExistedBefore = $existedBefore
+            Backup = if ($existedBefore) { Join-Path $BackupRoot $change.Relative } else { $null }
+        })
         New-Item -ItemType Directory -Path (Split-Path $change.Target -Parent) -Force | Out-Null
         Copy-Item -LiteralPath $change.Source -Destination $change.Target -Force
     }
@@ -126,6 +133,19 @@ try {
     Write-Host '注意：本工具不會刪除本機多出的檔案，也不會更新設定、JAR、資料庫或玩家資料。'
 }
 catch {
+    # Roll back any partially applied files if a copy or manifest write fails.
+    foreach ($item in @($AppliedChanges) | Select-Object -Reverse) {
+        try {
+            if ($item.ExistedBefore -and $item.Backup -and (Test-Path -LiteralPath $item.Backup -PathType Leaf)) {
+                Copy-Item -LiteralPath $item.Backup -Destination $item.Target -Force
+            }
+            elseif (-not $item.ExistedBefore -and (Test-Path -LiteralPath $item.Target -PathType Leaf)) {
+                Remove-Item -LiteralPath $item.Target -Force
+            }
+        } catch {
+            Write-Host ("回復檔案失敗，請從備份手動還原：{0}" -f $item.Target) -ForegroundColor Yellow
+        }
+    }
     Write-Host ''
     Write-Host ('同步已停止：' + $_.Exception.Message) -ForegroundColor Red
     exit 1
