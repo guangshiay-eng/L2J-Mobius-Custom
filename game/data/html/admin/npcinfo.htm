@@ -1,0 +1,95 @@
+<html><title>NPC 信息</title><body>
+<center>
+<table width=270 border=0 bgcolor="444444">
+<tr>
+<td><button value="Kill" action="bypass -h admin_kill" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="Delete" action="bypass -h admin_delete" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="Recall" action="bypass -h admin_recall_npc" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="Effects" action="bypass admin_getbuffs" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+<tr>
+<td><button value="Quests" action="bypass admin_show_quests %tmplid%" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="NpcView" action="bypass NpcViewMod view %objid%" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="Skills" action="bypass NpcViewMod skills %objid%" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="AggroList" action="bypass NpcViewMod aggrolist %objid%" width=60 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td></td>
+</tr>
+</table>
+<img src="L2UI.SquareWhite" width=260 height=1><br>
+<table width=270 border=0>
+<tr><td colspan="4"><table width=270 border=0><tr><td width=270><font color="LEVEL">NPC 信息</font> ：%name% (<font color="LEVEL">%id%</font>) [<font color=00FF00>%lvl%</font> 等级]</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">对象编号</font></td><td align=right width=170>%objid%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">类型：</font></td><td align=right width=170><font color=999999>%class%</font></td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">种族</font></td><td align=right width=170>%race%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">刷新文件：</font></td><td align=right width=170>%spawnfile%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">刷新名称：</font></td><td align=right width=170>%spawnname%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">刷新组：</font></td><td align=right width=170>%spawngroup%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">刷新 AI：</font></td><td align=right width=170>%spawnai%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">刷新位置：</font></td><td align=right width=170>%spawn%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">位置：</font></td><td align=right width=170>%loc%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">朝向：</font></td><td align=right width=170>%heading%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">碰撞半径：</font></td><td align=right width=170>%collision_radius%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">碰撞高度：</font></td><td align=right width=170>%collision_height%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">距离：</font></td><td align=right width=170>2D：%loc2d%，3D：%loc3d%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">重生：</font></td><td align=right width=170>%resp%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">追击范围：</font></td><td align=right width=170>%chaseRange%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">仇恨：</font></td><td align=right width=170><font color=999999>%aggro%</font></td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">HP：</font></td><td align=right width=170><font color=FF4040>%hp%/%hpmax%</font></td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">MP：</font></td><td align=right width=170><font color=6161FF>%mp%/%mpmax%</font></td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">经验值：</font></td><td align=right width=170>%exp%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">技能点：</font></td><td align=right width=170>%sp%</td></tr></table></td></tr>
+<tr><td><table width=270 border=0 bgcolor=131210><tr><td width=100><font color="LEVEL">血盟大厅：</font></td><td align=right width=170><font color=LEVEL>%clanHall%</font></td></tr></table></td></tr>
+<tr><td><table width=270 border=0><tr><td width=100><font color="LEVEL">MP 奖励：</font></td><td align=right width=170><font color=6161FF>%mpRewardValue% %mpRewardType% %mpRewardTicks% %mpRewardAffectType%</font></td></tr></table></td></tr>
+%ai_intention%
+%ai%
+%ai_type%
+%ai_clan%
+%ai_enemy_clan%
+%route%
+</table><br>
+
+<font color="LEVEL">战斗</font><br1>
+<table border="0" width="100%">
+<tr><td>物理攻击</td><td>%patk%</td><td>魔法攻击</td><td>%matk%</td></tr>
+<tr><td>物理防御</td><td>%pdef%</td><td>魔法防御</td><td>%mdef%</td></tr>
+<tr><td>命中</td><td>%accu%</td><td>闪避</td><td>%evas%</td></tr>
+<tr><td>暴击</td><td>%crit%</td><td>速度</td><td>%rspd%</td></tr>
+<tr><td>攻击速度</td><td>%aspd%</td><td>施法速度</td><td>%cspd%</td></tr>
+<tr><td>攻击类型：</td><td>%atkType%</td><td>攻击范围</td><td>%atkRng%</td></tr>
+</table><br>
+
+<font color="LEVEL">基础属性</font><br1>
+<table border="0" width="100%">
+<tr>
+<td>力量</td><td>%str%</td>
+<td>敏捷</td><td>%dex%</td>
+<td>体质</td><td>%con%</td>
+</tr>
+<tr>
+<td>智力</td><td>%int%</td>
+<td>精神</td><td>%wit%</td>
+<td>魔力</td><td>%men%</td>
+</tr>
+</table><br>
+
+<font color="LEVEL">属性</font><br1>
+<table border="0" width="100%">
+<tr>
+<td>攻击属性</td><td>%ele_atk%</td>
+<td>数值</td><td>%ele_atk_value%</td>
+</tr>
+<tr>
+<td>火</td><td>%ele_dfire%</td>
+<td>水</td><td>%ele_dwater%</td>
+</tr>
+<tr>
+<td>风</td><td>%ele_dwind%</td>
+<td>地</td><td>%ele_dearth%</td>
+</tr>
+<tr>
+<td>神圣</td><td>%ele_dholy%</td>
+<td>黑暗</td><td>%ele_ddark%</td>
+</tr>
+</table><br>
+<br><img src="L2UI.SquareWhite" width=260 height=1><br>
+</center></body></html>

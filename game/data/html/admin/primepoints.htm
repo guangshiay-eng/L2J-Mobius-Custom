@@ -1,0 +1,60 @@
+<html><title>货币</title><body>
+<center>
+<table width=270 align=center>
+<tr>
+<td width=45><button value="主页" action="bypass admin_admin" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=180><center>货币</center></td>
+<td width=45><button value="返回" action="bypass admin_admin6" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+</table>
+<br>
+<font color="LEVEL">目标信息</font><br1>
+	<table width="270" align=center border="0" bgcolor="444444">
+		<tr>
+			<td>玩家名称：</td>
+			<td><font color="00FF00">%targetName%</font></td>
+		</tr>
+		<tr>
+			<td>玩家点数：</td>
+			<td><font color="00FF00">%points%</font></td>
+		</tr>
+	</table>
+	<br>
+	<font color="LEVEL">目标操作</font><br1>
+	<table width=256 align=center border=0 bgcolor="444444">
+		<tr>
+			<td width=128 align=center>操作</td>
+			<td width=128 align=center><combobox width=120 height=17 var=ebox list=增加;减少;设置></td>
+		</tr>
+		<tr>
+			<td width=128 align=center>数值</td>
+			<td width=128 align=center><edit var="val" width=120 type="number"></td>
+		</tr>
+	</table>
+	<table width="270" align=center border="0" bgcolor="444444">
+		<tr>
+			<td><center><br><button value="确认" action="bypass -h admin_primepoints $ebox $val" width=80 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></center></td>
+		</tr>
+	</table>
+	<br>
+	<font color="LEVEL">奖励更多玩家</font><br1>
+	<table width=256 align=center border=0 bgcolor="444444">
+		<tr>
+			<td width=128 align=center>范围</td>
+			<td width=128 align=center><edit var="range" width=120 type="number"></td>
+		</tr>
+		<tr>
+			<td width=128 align=center>数值</td>
+			<td width=128 align=center><edit var="val2" width=120 type="number"></td>
+		</tr>
+	</table>
+	<table width="257" align=center border="0" bgcolor="444444">
+		<tr>
+			<td><center><br><button value="确认" action="bypass -h admin_primepoints rewardOnline $val2 $range" width=80 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></center></td>
+		</tr>
+		<tr>
+			<td><center>注意：如果留空"范围"或填 0，<br1>将奖励所有在线玩家。</center></td>
+		</tr>
+	</table>
+</center>
+</body></html>

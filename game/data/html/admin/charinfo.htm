@@ -1,0 +1,137 @@
+<html><title>信息面板：%name%</title><body>
+<center>
+<table width=270>
+<tr>
+<td width=45><button value="主页" action="bypass admin_admin" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=180><center>玩家：%name%</center></td>
+<td width=45><button value="返回" action="bypass admin_show_characters 0" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+</table>
+<br>
+<table width=240>
+<tr>
+<td><button value="传送" action="bypass -h admin_goto_char_menu %name%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="踢出" action="bypass -h admin_kick_menu %name%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="封禁账号" action="bypass -h admin_ban_acc %account%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="封禁角色" action="bypass -h admin_ban_char %name%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr><tr>
+<td><button value="召回" action="bypass admin_recall_char_menu %name%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="技能" action="bypass admin_show_skills" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="编辑" action="bypass admin_edit_character" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="职业" action="bypass admin_setclass" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr><tr>
+<td><button value="等级/经验/SP" action="bypass admin_add_exp_sp_to_character" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="副本" action="bypass -h admin_instancezone %name%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="特效" action="bypass admin_getbuffs %name%" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="队伍" action="bypass -h admin_partyinfo" width=65 height=18 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+</table>
+<br>
+<table width=240 bgcolor="666666">
+<tr>
+<td>账户名称： </td><td><font color="LEVEL"><a action="bypass -h admin_find_account %name%">%account%</a></font></td>
+</tr>
+<tr>
+<td>账户 IP： </td><td><font color="LEVEL"><a action="bypass -h admin_find_ip %ip%">%ip%</a></font></td>
+</tr>
+<tr> 
+<td>硬件 MAC： </td><td><font color="LEVEL"><a action="bypass -h admin_hwid">%hwid%</a></font></td>
+</tr> 
+<tr> 
+<td>处罚： </td><td><font color="LEVEL"><a action="bypass -h admin_punishment player %name%">信息</a></font></td>
+</tr> 
+<tr>
+<td>客户端协议： </td><td><font color="LEVEL">%protocol%</font></td>
+</tr>
+</table>
+<br>
+<br>
+<table width=240 bgcolor="666666">
+<tr>
+<td>名称：</td><td>%name%</td><td><button value="刷新" action="bypass -h admin_character_info %name%" width=60 height=20 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+<tr>
+<td>血盟：</td><td>%clan%</td>
+</tr>
+<tr>
+<td>等级：</td><td>%level%</td>
+</tr>
+<tr>
+<td>职业：</td><td>%class%</td>
+</tr>
+<tr>
+<td>基础职业：</td><td>%baseclass%</td>
+</tr>
+<tr>
+<td>CP：</td><td> <font color="LEVEL">%currentcp%</font> / %maxcp%</td>
+</tr>
+<tr>
+<td>HP：</td><td> <font color="LEVEL">%currenthp%</font> / %maxhp%</td>
+</tr>
+<tr>
+<td>MP：</td><td><font color="LEVEL">%currentmp%</font> / %maxmp%</td>
+</tr>
+<tr>
+<td>负重：</td><td>%currentload% / %maxload%</td>
+</tr>
+<tr>
+<td>经验值：</td><td>%xp%</td>
+</tr>
+<tr>
+<td>技能点：</td><td>%sp%</td>
+</tr>
+<tr>
+<td>贵族：</td><td>%noblesse%</td>
+</tr>
+<tr>
+<td>副本：</td><td>%inst%</td>
+</tr>
+</table>
+<br><br>
+<table width=240 bgcolor="666666">
+<tr>
+<td>物理攻击力：</td><td>%patk%</td><td>魔法攻击力：</td><td>%matk%</td>
+</tr>
+<tr>
+<td>物理防御力：</td><td>%pdef%</td><td>魔法防御力：</td><td>%mdef%</td>
+</tr>
+<tr>
+<td>命中：</td><td>%accuracy%</td><td>闪避：</td><td>%evasion%</td>
+</tr>
+<tr>
+<td>暴击率：</td><td>%critical%</td><td>移动速度：</td><td>%runspeed%</td>
+</tr>
+<tr>
+<td>攻击速度：</td><td>%patkspd%</td><td>施法速度：</td><td>%matkspd%</td>
+</tr>
+</table>
+<br><br>
+<table width=240 bgcolor="666666">
+<tr>
+<td>HP 恢复：</td><td>%hpregen%</td>
+</tr>
+<tr>
+<td>MP 恢复：</td><td>%mpregen%</td>
+</tr>
+<tr>
+<td>CP 恢复：</td><td>%cpregen%</td>
+</tr>
+</table>
+<br>
+<table width=240>
+<tr>
+<td>PvP 击杀： </td><td>%pvpkills%</td>
+<td>声望： </td><td>%reputation%</td>
+</tr>
+<tr>
+<td>PK 击杀： </td><td>%pkkills%</td>
+<td>PvP 标记： </td><td>%pvpflag%</td>
+</tr>
+</table>
+<br>
+坐标：%x% %y% %z%<br1>
+朝向：%heading%<br1>
+AI：%ai%
+%autoplay%
+</center>
+</body></html>

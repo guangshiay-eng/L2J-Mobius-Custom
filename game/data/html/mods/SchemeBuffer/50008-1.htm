@@ -1,0 +1,14 @@
+<html><body>
+<font color="LEVEL">你最多可以创建 %max_schemes% 个方案。</font> 明白了吗？<br1>
+不明白就反复读到懂为止！我可养不起蠢货……<br>
+你可以在这里填写表格注册新方案！
+<center><table width=220>
+	<tr>
+		<td width="140"><edit var="name" width=140 height=15></td>
+		<td width="60"><button value="Create" action="bypass npc_%objectId%_createscheme $name" width=75 height=21 back="L2UI_ch3.Btn1_normalOn" fore="L2UI_ch3.Btn1_normal"></td>
+	</tr>
+</table></center><br>
+这里列出了你的方案及其费用。<br>
+%schemes%<br>
+<Button ALIGN=LEFT ICON="RETURN" action="bypass npc_%objectId%_menu">返回</Button>
+</body></html>

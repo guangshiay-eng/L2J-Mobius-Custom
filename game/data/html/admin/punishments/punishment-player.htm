@@ -1,0 +1,55 @@
+<html><title>处罚信息面板</title><body>
+<center>
+<table width=270>
+<tr>
+<td width=45><button value="Main" action="bypass admin_admin" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=180><center>玩家：%player_name%</center></td>
+<td width=45><button value="Back" action="bypass admin_punishment" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+</table>
+<br>
+<br>
+<a action="bypass -h admin_punishment info %acc% ACCOUNT">账户处罚：%acc%</a><br1>
+<a action="bypass -h admin_punishment info %char% CHARACTER">角色处罚：%char%</a><br1>
+<a action="bypass -h admin_punishment info %ip% IP">IP 处罚：%ip%</a><br1>
+<a action="bypass -h admin_punishment info %hwid% HWID">硬件 ID 处罚：%hwid%</a><br1>
+<br>
+<table width=280 bgcolor="666666" cellspacing="0" cellpadding="6">
+	<tr>
+		<td>处罚类型：</td>
+		<td><combobox width=120 height=17 var="punishmentType" list="%punishments%"></td>
+	</tr>
+	<tr>
+		<td>时间：</td>
+		<td><edit var="expiration" width="130" height="12" type="number"></td>
+	</tr>
+	<tr>
+		<td>原因：</td>
+		<td><multiedit var="reason" width=130 height=32></td>
+	</tr>
+	<tr>
+		<td>账户：</td>
+		<td>%acc%</td>
+		<td><a action="bypass -h admin_punishment_add %acc% ACCOUNT $punishmentType $expiration $reason">封禁</a></td>
+	</tr>
+	<tr>
+		<td>角色：</td>
+		<td>%char%</td>
+		<td><a action="bypass -h admin_punishment_add %char% CHARACTER $punishmentType $expiration $reason">封禁</a></td>
+	</tr>
+	<tr>
+		<td>IP：</td>
+		<td>%ip%</td>
+		<td><a action="bypass -h admin_punishment_add %ip% IP $punishmentType $expiration $reason">封禁</a></td>
+	</tr>
+	<tr>
+		<td>硬件 ID：</td>
+		<td>%hwid%</td>
+		<td><a action="bypass -h admin_punishment_add %hwid% HWID $punishmentType $expiration $reason">封禁</a></td>
+	</tr>
+</table>
+</center>
+<br>
+<font color="LEVEL">永久封禁请将时间设为 0。<br1>
+另外，时间单位为分钟。</font>
+</html>

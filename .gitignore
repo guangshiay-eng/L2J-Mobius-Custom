@@ -1,0 +1,27 @@
+﻿client/
+jdk-*/
+NapMysqlTool/
+backup/
+**/log/
+**/geodata/
+**/Database.ini
+**/*.bak
+*.sql.bak
+.env
+*.pem
+*.key
+
+# Sensitive files
+*password*
+*secret*
+*credential*
+*token*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+**/Database.ini
+**/Database.ini.bak
+**/hexid.txt
+**/ipconfig.xml

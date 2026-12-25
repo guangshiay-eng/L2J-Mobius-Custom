@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS `character_bots` (
+  `charId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `account_name` VARCHAR(45) NOT NULL DEFAULT '',
+  `enabled` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  PRIMARY KEY (`charId`)
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,33 @@
+<html>
+	<head>
+		<title>%targetName% 的效果</title>
+	</head>
+	<body>
+		<table width="100%">
+			<tr>
+				<td width=45>
+					<button value="主页" action="bypass admin_admin" width=45 height=21 back="L2UI_ct1.button_df" fore="L2UI_ct1.button_df">
+				</td>
+				<td width=180>
+					<center><font color="LEVEL">%targetName% 的效果</font></center>
+				</td>
+				<td width=45>
+					<button value="返回" action="bypass admin_current_player" width=45 height=21 back="L2UI_ct1.button_df" fore="L2UI_ct1.button_df">
+				</td>
+				<td width=15></td>
+			</tr>
+		</table>
+		<table width="100%">
+		<tr><td>
+			%buffs%
+		</td></tr>
+		</table>
+		<br><br>%pages%<br>
+		<center>
+		<button value="%buffsText%" action="bypass admin_getbuffs%passives% %targetName%" width=160 height=21 back="L2UI_ct1.button_df" fore="L2UI_ct1.button_df"><br>
+		<button value="全部移除" action="bypass admin_stopallbuffs %targetObjId%" width=160 height=21 back="L2UI_ct1.button_df" fore="L2UI_ct1.button_df"><br>
+		<br>
+		技能总数：%skillSize%
+		</center>
+	</body>
+</html>

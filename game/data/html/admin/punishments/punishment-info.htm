@@ -1,0 +1,33 @@
+<html><title>处罚信息面板</title><body>
+<center>
+<table width=270>
+<tr>
+<td width=45><button value="Main" action="bypass admin_admin" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=180><center>%affect_type%： <font color="LEVEL">%player_name%</font></center></td>
+<td width=45><button value="Back" action="bypass admin_punishment" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+</table>
+<br>
+<table width=280 bgcolor="666666" cellspacing="0" cellpadding="6">
+	<tr>
+		<td>影响类型：</td>
+		<td><combobox width=120 height=12 var="affectType" list="%affects%"></td>
+	</tr>
+	<tr>
+		<td>键值：</td>
+		<td><edit var="key" width="130" height="12"></td>
+	</tr>
+	<tr>
+		<td></td>
+		<td><a action="bypass admin_punishment info $key $affectType">检查</a></td>
+	</tr>
+</table>
+<br>
+<table width=280 bgcolor="666666" cellspacing="0" cellpadding="6">
+	<tr>
+		<td>类型</td>
+		<td>到期时间</td>
+		<td>操作</td>
+	</tr>
+	%punishments%
+</table>

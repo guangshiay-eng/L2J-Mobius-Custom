@@ -1,0 +1,32 @@
+<html><title>刷怪菜单</title><body>
+<center>
+<table width=270><tr>
+<td width=45><button value="主页" action="bypass admin_admin" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=180><center><button value="刷新怪物" action="bypass admin_show_npcs" width=70 height=15 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></center></td>
+<td width=45><button value="返回" action="bypass admin_spawn" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr></table><br>
+按编号刷 NPC/怪物：<font color="LEVEL"> [*]</font><br1>
+<table width=270><tr>
+<td width=90>编号|名称/数量：</td>
+<td width=60><edit var="id" width=60 height=15></td>
+<td width=15><edit var="qty" width=15 height=15></td>
+<td width=45><button value="刷新" action="bypass -h admin_spawn_monster $id $qty" width=45 height=15 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=45><button value="一次性刷新" action="bypass -h admin_spawn_once $id $qty" width=45 height=15 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr></table><br>
+特殊：<br1>
+<table width=270>
+<tr>
+	<td><button value="重载刷怪配置" action="bypass -h admin_spawn_reload" width=90 height=20 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+	<td><button value="清除全部怪物" action="bypass -h admin_unspawnall" width=90 height=20 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+	<td><button value="全部重新刷新" action="bypass -h admin_respawnall" width=90 height=20 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
+<tr>
+<td><button value="夜间刷怪" action="bypass -h admin_spawnnight" width=90 height=15 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td><button value="白天刷怪" action="bypass -h admin_spawnday" width=90 height=15 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td></td>
+</tr>
+</table>
+</center><br>
+[*]：名称不区分大小写，但必须使用下划线代替空格。<br>
+如果不需要多个怪物，可以留空数量字段。
+</body></html>
