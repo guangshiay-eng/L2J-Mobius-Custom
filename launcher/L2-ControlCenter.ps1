@@ -1,4 +1,4 @@
-# L2J Mobius High Five Control Center - Windows PowerShell 5.1
+﻿# L2J Mobius High Five Control Center - Windows PowerShell 5.1
 $ErrorActionPreference = 'Stop'
 $Root = 'D:\TT2AYWScjg'
 $LaunchDir = Join-Path $Root 'launcher'
