@@ -40,10 +40,10 @@ function Start-ServerProcess([ValidateSet('LS','GS')][string]$Kind) {
         $work = Join-Path $Root 'game'; $cfg = Join-Path $work 'java.cfg'
         $jar = '..\libs\GameServer.jar'; $out = Join-Path $LogRoot 'gameserver-console.log'
     }
-    $args = @(Read-JavaArgs $cfg)
-    if ($Kind -eq 'GS') { $args += @('-Dbind.address=127.0.0.1','-Djava.net.preferIPv4Stack=true') }
-    $args += @('-jar', $jar)
-    $quoted = foreach ($a in $args) { if ($a -match '\s') { '"' + ($a -replace '"','\"') + '"' } else { $a } }
+    $javaArgs = @(Read-JavaArgs $cfg)
+    if ($Kind -eq 'GS') { $javaArgs += @('-Dbind.address=127.0.0.1','-Djava.net.preferIPv4Stack=true') }
+    $javaArgs += @('-jar', $jar)
+    $quoted = foreach ($a in $javaArgs) { if ($a -match '\s') { '"' + ($a -replace '"','\"') + '"' } else { $a } }
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $Java; $psi.Arguments = ($quoted -join ' ')
     $psi.WorkingDirectory = $work; $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
@@ -166,7 +166,7 @@ $timer.Add_Tick({
     $mysqlRunning = $svc -and $svc.Status -eq 'Running'
     $script:StatusLabel.Text = 'MySQL: ' + $(if($mysqlRunning){'運作中'}else{'停止'}) + '    LS: ' + $(if($lsRunning){'運作中'}else{'停止'}) + '    GS: ' + $(if($gsRunning){'運作中'}else{'停止'})
     if (-not $script:Closing) {
-        if ($script:LS -and $script:LS.HasExited -and -not $script:ManualStopLS -and -not $script:LSRestartAt) { Add-Log 'LS 已結束，將依原工作腳本等待 10 秒後重啟。'; $script:LSRestartAt = (Get-Date).AddSeconds(10) }
+        if ($script:LS -and $script:LS.HasExited -and $script:LS.ExitCode -ne 0 -and -not $script:ManualStopLS -and -not $script:LSRestartAt) { Add-Log 'LS 已結束，將依原工作腳本等待 10 秒後重啟。'; $script:LSRestartAt = (Get-Date).AddSeconds(10) }
         if ($script:LSRestartAt -and (Get-Date) -ge $script:LSRestartAt) { $script:LSRestartAt = $null; try { Start-LS } catch { Add-Log "LS 自動重啟失敗：$($_.Exception.Message)" } }
         if ($script:GS -and $script:GS.HasExited -and -not $script:ManualStopGS -and $script:GS.ExitCode -eq 2 -and -not $script:GSRestartAt) { Add-Log 'GS 結束代碼為 2，依原批次檔規則重新啟動。'; $script:GSRestartAt = (Get-Date).AddSeconds(1) }
         if ($script:GSRestartAt -and (Get-Date) -ge $script:GSRestartAt) { $script:GSRestartAt = $null; try { Start-GS } catch { Add-Log "GS 自動重啟失敗：$($_.Exception.Message)" } }
