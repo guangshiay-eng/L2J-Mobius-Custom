@@ -1,6 +1,6 @@
 # Install L2J Control Center into D:\TT2AYWScjg\launcher
 $ErrorActionPreference = 'Stop'
-$source = Join-Path $PSScriptRoot 'launcher'
+$source = $PSScriptRoot
 $target = 'D:\TT2AYWScjg\launcher'
 if (-not (Test-Path -LiteralPath (Join-Path $source 'L2-ControlCenter.ps1'))) {
     throw "找不到安裝來源：$source。請從 GitHub 專案根目錄執行本安裝程式。"
