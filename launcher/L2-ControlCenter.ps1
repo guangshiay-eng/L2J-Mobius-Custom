@@ -272,32 +272,49 @@ $footer.Location = New-Object System.Drawing.Point(25,455)
 $footer.Size = New-Object System.Drawing.Size(650,22)
 $form.Controls.Add($footer)
 
+function Test-ServerRunning([string]$Kind) {
+    $jarName = if ($Kind -eq 'LS') { 'LoginServer.jar' } else { 'GameServer.jar' }
+    # 優先依 Java 命令列辨識；另以伺服器實際監聽連接埠作為備援，
+    # 讓控制中心重新開啟後仍能顯示先前已啟動的伺服器。
+    if ((Get-External $jarName).Count -gt 0) { return $true }
+    $ports = if ($Kind -eq 'LS') { @(2106,9016) } else { @(7777) }
+    try {
+        $listening = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
+            Where-Object { $ports -contains $_.LocalPort })
+        return ($listening.Count -gt 0)
+    } catch {
+        return $false
+    }
+}
+
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 2000
 $timer.Add_Tick({
-    $lsExternal = (Get-External 'LoginServer.jar').Count -gt 0
-    $gsExternal = (Get-External 'GameServer.jar').Count -gt 0
-    $lsRun = ($script:LS -and -not $script:LS.HasExited) -or $lsExternal
-    $gsRun = ($script:GS -and -not $script:GS.HasExited) -or $gsExternal
-    $mysqlRun = Test-MySQLReady
-    $script:Status.Text = 'MySQL: ' + $(if($mysqlRun){'運作中'}else{'停止'}) + '    LS: ' + $(if($lsRun){'運作中'}else{'停止'}) + '    GS: ' + $(if($gsRun){'運作中'}else{'停止'})
-    if (-not $script:Closing) {
-        if ($script:LS -and $script:LS.HasExited -and $script:LS.ExitCode -ne 0 -and -not $script:ManualLS -and -not $script:LSRestart) {
-            Log 'LS 非正常結束，10 秒後依原腳本規則重啟。'
-            $script:LSRestart = (Get-Date).AddSeconds(10)
+    try {
+        $lsRun = Test-ServerRunning 'LS'
+        $gsRun = Test-ServerRunning 'GS'
+        $mysqlRun = Test-MySQLReady
+        $script:Status.Text = 'MySQL: ' + $(if($mysqlRun){'運作中'}else{'停止'}) + '    LS: ' + $(if($lsRun){'運作中'}else{'停止'}) + '    GS: ' + $(if($gsRun){'運作中'}else{'停止'})
+        if (-not $script:Closing) {
+            if ($script:LS -and $script:LS.HasExited -and $script:LS.ExitCode -ne 0 -and -not $script:ManualLS -and -not $script:LSRestart) {
+                Log 'LS 非正常結束，10 秒後依原腳本規則重啟。'
+                $script:LSRestart = (Get-Date).AddSeconds(10)
+            }
+            if ($script:LSRestart -and (Get-Date) -ge $script:LSRestart) {
+                $script:LSRestart = $null
+                try { Start-LS } catch { Log "LS 重啟失敗：$($_.Exception.Message)" }
+            }
+            if ($script:GS -and $script:GS.HasExited -and $script:GS.ExitCode -eq 2 -and -not $script:ManualGS -and -not $script:GSRestart) {
+                Log 'GS 結束代碼為 2，依原批次檔規則重啟。'
+                $script:GSRestart = (Get-Date).AddSeconds(1)
+            }
+            if ($script:GSRestart -and (Get-Date) -ge $script:GSRestart) {
+                $script:GSRestart = $null
+                try { Start-GS } catch { Log "GS 重啟失敗：$($_.Exception.Message)" }
+            }
         }
-        if ($script:LSRestart -and (Get-Date) -ge $script:LSRestart) {
-            $script:LSRestart = $null
-            try { Start-LS } catch { Log "LS 重啟失敗：$($_.Exception.Message)" }
-        }
-        if ($script:GS -and $script:GS.HasExited -and $script:GS.ExitCode -eq 2 -and -not $script:ManualGS -and -not $script:GSRestart) {
-            Log 'GS 結束代碼為 2，依原批次檔規則重啟。'
-            $script:GSRestart = (Get-Date).AddSeconds(1)
-        }
-        if ($script:GSRestart -and (Get-Date) -ge $script:GSRestart) {
-            $script:GSRestart = $null
-            try { Start-GS } catch { Log "GS 重啟失敗：$($_.Exception.Message)" }
-        }
+    } catch {
+        Log "狀態檢查發生錯誤：$($_.Exception.Message)"
     }
 })
 $timer.Start()
