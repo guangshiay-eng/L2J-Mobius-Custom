@@ -66,21 +66,16 @@ function Start-Server([string]$Kind) {
     $psi.WorkingDirectory = $work
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
+    # PowerShell 5.1 的 .NET 非同步輸出事件回呼可能在沒有 Runspace 的背景執行緒執行，
+    # 觸發 ScriptBlock.GetContextFromTLS 並使整個控制中心崩潰。
+    # LS/GS 自己會寫入 login\log 與 game\log，因此不在此掛 PowerShell 輸出事件。
     $psi.RedirectStandardInput = $true
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError = $true
+    $psi.RedirectStandardOutput = $false
+    $psi.RedirectStandardError = $false
     $p = New-Object System.Diagnostics.Process
     $p.StartInfo = $psi
-    $p.EnableRaisingEvents = $true
-    $outPath = $logFile
-    $outHandler = { param($s,$e) if ($e.Data) { Add-Content -LiteralPath $outPath -Value $e.Data -Encoding UTF8 } }.GetNewClosure()
-    $errHandler = { param($s,$e) if ($e.Data) { Add-Content -LiteralPath $outPath -Value ('[ERR] ' + $e.Data) -Encoding UTF8 } }.GetNewClosure()
-    $p.add_OutputDataReceived($outHandler)
-    $p.add_ErrorDataReceived($errHandler)
     if (-not $p.Start()) { throw "$Kind 啟動失敗。" }
-    $p.BeginOutputReadLine()
-    $p.BeginErrorReadLine()
-    Log "$Kind 已啟動，PID=$($p.Id)。"
+    Log "$Kind 已啟動，PID=$($p.Id)。伺服器詳細輸出請查看 $work\log。"
     return $p
 }
 function Test-MySQLReady {
@@ -113,18 +108,12 @@ function Start-MySQLService {
         $psi.WorkingDirectory = Split-Path -Parent $MySqlExe
         $psi.UseShellExecute = $false
         $psi.CreateNoWindow = $true
-        $psi.RedirectStandardOutput = $true
-        $psi.RedirectStandardError = $true
+        # 不使用 PowerShell 非同步輸出事件，避免背景執行緒呼叫 ScriptBlock 時造成 PS 5.1 崩潰。
+        $psi.RedirectStandardOutput = $false
+        $psi.RedirectStandardError = $false
         $p = New-Object System.Diagnostics.Process
         $p.StartInfo = $psi
-        $outPath = $logFile
-        $outHandler = { param($s,$e) if ($e.Data) { Add-Content -LiteralPath $outPath -Value $e.Data -Encoding UTF8 } }.GetNewClosure()
-        $errHandler = { param($s,$e) if ($e.Data) { Add-Content -LiteralPath $outPath -Value ('[ERR] ' + $e.Data) -Encoding UTF8 } }.GetNewClosure()
-        $p.add_OutputDataReceived($outHandler)
-        $p.add_ErrorDataReceived($errHandler)
         if (-not $p.Start()) { throw 'MySQL 啟動程序失敗。' }
-        $p.BeginOutputReadLine()
-        $p.BeginErrorReadLine()
         $script:MySQL = $p
         Log "已啟動隨附 MySQL 8.0.39，PID=$($p.Id)。"
     }
