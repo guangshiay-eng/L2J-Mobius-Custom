@@ -6,7 +6,10 @@ $LogDir = Join-Path $LaunchDir 'logs'
 $Java = Join-Path $Root 'jdk-25.0.4\bin\java.exe'
 $Sync = Join-Path $LaunchDir 'Sync-L2Updates.ps1'
 $Client = Join-Path $Root 'client\System_tw\L2.exe'
-$MySql = 'MySQL84'
+$MySqlExe = Join-Path $Root 'NapMysqlTool\\mysql-8.0.39-winx64\\bin\\mysqld.exe'
+$MySqlIni = Join-Path $Root 'NapMysqlTool\\mysql-8.0.39-winx64\\my.ini'
+$MySqlPort = 3306
+$script:MySQL = $null
 $script:LS = $null
 $script:GS = $null
 $script:ManualLS = $false
@@ -80,13 +83,63 @@ function Start-Server([string]$Kind) {
     Log "$Kind 已啟動，PID=$($p.Id)。"
     return $p
 }
+function Test-MySQLReady {
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $async = $client.BeginConnect('127.0.0.1',$MySqlPort,$null,$null)
+        if (-not $async.AsyncWaitHandle.WaitOne(500)) { return $false }
+        $client.EndConnect($async)
+        return $true
+    } catch { return $false }
+    finally { $client.Close() }
+}
 function Start-MySQLService {
-    $service = Get-Service -Name $MySql -ErrorAction Stop
-    if ($service.Status -ne 'Running') {
-        Start-Service -Name $MySql
-        $service.WaitForStatus('Running',[TimeSpan]::FromSeconds(30))
+    if (Test-MySQLReady) {
+        Log "MySQL 已在連接埠 $MySqlPort 回應；沿用現有資料庫程序。"
+        return
     }
-    Log 'MySQL84 運作中。'
+    if (-not (Test-Path -LiteralPath $MySqlExe)) { throw "找不到 MySQL 主程式：$MySqlExe" }
+    if (-not (Test-Path -LiteralPath $MySqlIni)) { throw "找不到 MySQL 設定檔：$MySqlIni" }
+    $external = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -ieq 'mysqld.exe' -and $_.CommandLine -like '*mysql-8.0.39-winx64*'
+    })
+    if ($external.Count -gt 0) {
+        Log '偵測到 MySQL 程序，等待資料庫就緒...'
+    } else {
+        $logFile = Join-Path $LogDir 'mysql-console.log'
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $MySqlExe
+        $psi.Arguments = '--defaults-file="' + $MySqlIni + '" --console'
+        $psi.WorkingDirectory = Split-Path -Parent $MySqlExe
+        $psi.UseShellExecute = $false
+        $psi.CreateNoWindow = $true
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $p = New-Object System.Diagnostics.Process
+        $p.StartInfo = $psi
+        $outPath = $logFile
+        $outHandler = { param($s,$e) if ($e.Data) { Add-Content -LiteralPath $outPath -Value $e.Data -Encoding UTF8 } }.GetNewClosure()
+        $errHandler = { param($s,$e) if ($e.Data) { Add-Content -LiteralPath $outPath -Value ('[ERR] ' + $e.Data) -Encoding UTF8 } }.GetNewClosure()
+        $p.add_OutputDataReceived($outHandler)
+        $p.add_ErrorDataReceived($errHandler)
+        if (-not $p.Start()) { throw 'MySQL 啟動程序失敗。' }
+        $p.BeginOutputReadLine()
+        $p.BeginErrorReadLine()
+        $script:MySQL = $p
+        Log "已啟動隨附 MySQL 8.0.39，PID=$($p.Id)。"
+    }
+    $deadline = (Get-Date).AddSeconds(60)
+    do {
+        Start-Sleep -Milliseconds 1000
+        if ($script:MySQL -and $script:MySQL.HasExited) {
+            throw "MySQL 啟動後立即結束，ExitCode=$($script:MySQL.ExitCode)。請查看 launcher\\logs\\mysql-console.log。"
+        }
+        if (Test-MySQLReady) {
+            Log "MySQL 8.0.39 已就緒（連接埠 $MySqlPort）。"
+            return
+        }
+    } while ((Get-Date) -lt $deadline)
+    throw '等待 MySQL 8.0.39 就緒逾時（60 秒）。請查看 launcher\\logs\\mysql-console.log；未啟動 LS／GS。'
 }
 function Start-LS {
     $script:ManualLS = $false
@@ -237,8 +290,7 @@ $timer.Add_Tick({
     $gsExternal = (Get-External 'GameServer.jar').Count -gt 0
     $lsRun = ($script:LS -and -not $script:LS.HasExited) -or $lsExternal
     $gsRun = ($script:GS -and -not $script:GS.HasExited) -or $gsExternal
-    $service = Get-Service -Name $MySql -ErrorAction SilentlyContinue
-    $mysqlRun = $service -and $service.Status -eq 'Running'
+    $mysqlRun = Test-MySQLReady
     $script:Status.Text = 'MySQL: ' + $(if($mysqlRun){'運作中'}else{'停止'}) + '    LS: ' + $(if($lsRun){'運作中'}else{'停止'}) + '    GS: ' + $(if($gsRun){'運作中'}else{'停止'})
     if (-not $script:Closing) {
         if ($script:LS -and $script:LS.HasExited -and $script:LS.ExitCode -ne 0 -and -not $script:ManualLS -and -not $script:LSRestart) {
