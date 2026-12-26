@@ -132,13 +132,29 @@ function Start-MySQLService {
 }
 function Start-LS {
     $script:ManualLS = $false
+    if (Test-ServerRunning 'LS') {
+        $external = Get-External 'LoginServer.jar' | Select-Object -First 1
+        $pidText = if ($external) { $external.ProcessId } else { '連接埠已被占用' }
+        Log "LS 已在運作（$pidText），略過啟動，避免 9016／2106 重複綁定。"
+        $script:LSRestart = $null
+        return $null
+    }
     $script:LS = Start-Server 'LS'
     $script:LSRestart = $null
+    return $script:LS
 }
 function Start-GS {
     $script:ManualGS = $false
+    if (Test-ServerRunning 'GS') {
+        $external = Get-External 'GameServer.jar' | Select-Object -First 1
+        $pidText = if ($external) { $external.ProcessId } else { '連接埠已被占用' }
+        Log "GS 已在運作（$pidText），略過啟動，避免 7777 重複綁定。"
+        $script:GSRestart = $null
+        return $null
+    }
     $script:GS = Start-Server 'GS'
     $script:GSRestart = $null
+    return $script:GS
 }
 function Stop-One([string]$Kind) {
     $p = if ($Kind -eq 'GS') { $script:GS } else { $script:LS }
