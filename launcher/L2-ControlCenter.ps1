@@ -290,10 +290,15 @@ $form.Controls.Add($footer)
 
 function Test-ServerRunning([string]$Kind) {
     $jarName = if ($Kind -eq 'LS') { 'LoginServer.jar' } else { 'GameServer.jar' }
-    # 優先依 Java 命令列辨識；另以伺服器實際監聽連接埠作為備援，
-    # 讓控制中心重新開啟後仍能顯示先前已啟動的伺服器。
+    # 優先檢查本控制中心追蹤的程序物件，避免 CIM 命令列辨識差異造成誤判。
+    $tracked = if ($Kind -eq 'LS') { $script:LS } else { $script:GS }
+    if ($tracked) {
+        try { if (-not $tracked.HasExited) { return $true } } catch {}
+    }
+    # 控制中心重新開啟後，再以 Java 命令列辨識既有伺服器程序。
     if ((Get-External $jarName).Count -gt 0) { return $true }
-    $ports = if ($Kind -eq 'LS') { @(2106,9016) } else { @(7777) }
+    # 最後以伺服器連接埠作為備援；此伺服器 GS 亦使用 8888 監聽。
+    $ports = if ($Kind -eq 'LS') { @(2106,9016) } else { @(7777,8888) }
     try {
         $listening = @(Get-NetTCPConnection -State Listen -ErrorAction Stop |
             Where-Object { $ports -contains $_.LocalPort })
